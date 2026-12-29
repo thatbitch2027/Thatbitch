@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce8">
+<title>HER ERA — 90 Day Life Dashboard</title>
+<style>
+:root{--ink:#4c2638;--muted:#896778;--pink:#d96d99;--rose:#a94d76;--pale:#fff5f9;--line:#f0d8e3;--white:#fff;--shadow:0 12px 32px #8e4b6812}
+*{box-sizing:border-box}body{margin:0;background:#fff9fb;color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1200px;margin:auto;padding:24px}
+.hero{background:linear-gradient(125deg,#f4c7d9,#fbe6ee 55%,#f7d6e4);border:1px solid #edc5d6;border-radius:28px;padding:30px;position:relative;overflow:hidden}
+.hero:after{content:"✧";position:absolute;right:35px;top:-35px;font-size:180px;color:#fff8;transform:rotate(12deg)}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:800;color:#85435f}
+h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,70px);line-height:.95;margin:12px 0;color:#71364f;letter-spacing:-.04em}
+.hero p{max-width:560px;color:#70465a;margin:14px 0 22px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid #dba9bf;background:#fff8;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.nav{display:flex;gap:8px;overflow:auto;padding:18px 0 12px;position:sticky;top:0;background:#fff9fb;z-index:5}
+.nav button{border:1px solid var(--line);background:white;color:var(--muted);padding:10px 16px;border-radius:999px;white-space:nowrap;font-weight:700}
+.nav button.active{background:var(--rose);border-color:var(--rose);color:white}
+.view{display:none}.view.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:12px 0 16px}.section-head h2{font: bold 28px Georgia,serif;margin:0;color:#71364f}.sub{color:var(--muted);font-size:13px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:var(--shadow);min-width:0}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-12{grid-column:span 12}
+.stat-label{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.stat{font: bold 32px Georgia,serif;color:#8b4161;margin:4px 0}.small{font-size:12px;color:var(--muted)}
+h3{font-size:16px;margin:0 0 12px;color:#71364f}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.progress{height:9px;background:#f8e8ef;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#d66d98,#a94d76);border-radius:99px;width:0}
+.checklist{display:grid;gap:10px}.check{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:#fff8fb;border:1px solid #f7e8ee}.check input{accent-color:#b75680;width:17px;height:17px;margin-top:2px}.check.done span{text-decoration:line-through;color:#aa91a0}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;border:1px solid #e9cfdb;border-radius:11px;background:#fffafd;padding:10px 12px;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:#ce7c9f;box-shadow:0 0 0 3px #f7e4ed}textarea{min-height:100px;resize:vertical}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;font-weight:700;color:var(--muted)}
+.btn{border:0;background:var(--rose);color:white;padding:10px 14px;border-radius:11px;font-weight:700}.btn.light{background:#f9e7ef;color:#85435f}.btn.ghost{background:white;border:1px solid var(--line);color:var(--rose)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quote{background:#fbeaf1;border:1px solid #f0d3df;border-radius:16px;padding:18px;font:italic 20px Georgia,serif;color:#793b58}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dayname{text-align:center;font-size:11px;color:var(--muted);font-weight:800;padding:5px}.day{min-height:65px;border:1px solid var(--line);border-radius:10px;background:#fffafd;padding:7px;text-align:left;color:var(--ink)}.day.today{border:2px solid var(--pink)}.day.selected{background:#f8dce8}.day small{display:block;color:var(--muted);font-size:10px;margin-top:6px}
+.tag{display:inline-block;border-radius:99px;background:#f9e6ee;color:#85435f;font-size:11px;font-weight:800;padding:4px 8px}
+.footer{text-align:center;color:#a17e8f;font-size:11px;padding:28px 0 10px}
+@media(max-width:760px){.app{padding:14px}.hero{padding:22px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.section-head{align-items:start;flex-direction:column}.day{min-height:54px;padding:5px}.day small{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+ <div class="eyebrow">Your personal reset · 2027</div>
+ <h1>HER ERA.</h1>
+ <p>90 days of choosing yourself on purpose. Build a life that feels good to wake up to — one honest, repeatable day at a time.</p>
+ <div class="hero-meta"><span class="pill">01 JAN — 31 MAR</span><span class="pill">90-DAY PROJECT</span><span class="pill">SOFT LIFE. STRONG DISCIPLINE.</span></div>
+</header>
+<nav class="nav" aria-label="Dashboard sections">
+ <button class="active" data-view="home">Overview</button><button data-view="daily">Daily plan</button><button data-view="money">Money</button><button data-view="school">School & career</button><button data-view="wellness">Body & habits</button><button data-view="mind">Mindset</button><button data-view="calendar">Calendar</button>
+</nav>
+<main>
+<section class="view active" id="home">
+ <div class="section-head"><div><h2>Your command centre</h2><p class="sub" id="todayLabel"></p></div><span class="tag">SHOW UP TODAY</span></div>
+ <div class="grid">
+  <article class="card span-4"><div class="stat-label">Debt remaining</div><div class="stat" id="homeDebt">$5,345</div><div class="small">Update this in Money</div></article>
+  <article class="card span-4"><div class="stat-label">Today's tasks</div><div class="stat" id="homeTasks">0 / 7</div><div class="progress"><span id="homeProgress"></span></div><div class="small">Progress, not perfection.</div></article>
+  <article class="card span-4"><div class="stat-label">Habit check-ins</div><div class="stat" id="homeHabits">0 / 6</div><div class="small">Small promises kept daily.</div></article>
+  <article class="card span-7"><h3>Today's non-negotiables</h3><div id="homeChecklist" class="checklist"></div></article>
+  <article class="card span-5"><h3>90-day focus</h3><div class="quote">“I am not waiting to feel motivated. I am building trust with myself.”</div><p class="small">Your pillars: money · education · health · faith · self-worth · independence.</p></article>
+  <article class="card span-12"><div class="row"><h3>Three chapters</h3><span class="small">January → March</span></div><div class="two"><div><span class="tag">DAYS 1–30</span><h3 style="margin:8px 0 4px">Foundation</h3><p class="small">Sort school admin, set routines, track spending, get consistent.</p></div><div><span class="tag">DAYS 31–60</span><h3 style="margin:8px 0 4px">Discipline</h3><p class="small">Keep up with classes, debt payments, movement and job applications.</p></div><div><span class="tag">DAYS 61–90</span><h3 style="margin:8px 0 4px">Expansion</h3><p class="small">Review results, build confidence, deepen hobbies and plan the next season.</p></div><div><span class="tag">THE STANDARD</span><h3 style="margin:8px 0 4px">No self-abandonment</h3><p class="small">Rest is allowed. One off day is not permission to quit.</p></div></div></article>
+ </div>
+</section>
+<section class="view" id="daily">
+ <div class="section-head"><div><h2>Daily plan</h2><p class="sub">Choose a few priorities. Finish what matters.</p></div><input type="date" id="planDate" style="max-width:180px"></div>
+ <div class="grid">
+  <article class="card span-7"><h3>Today's task list</h3><div id="dailyTasks" class="checklist"></div><div class="row" style="margin-top:14px"><button class="btn light" id="resetDaily">Reset today's checks</button><span class="small" id="dailyCount"></span></div></article>
+  <article class="card span-5"><h3>Time-block guide</h3><div class="checklist">
+   <label class="check"><span><b>Morning</b><br><small>Wake, prayer, hygiene, breakfast</small></span></label>
+   <label class="check"><span><b>First focus block</b><br><small>Schoolwork before scrolling</small></span></label>
+   <label class="check"><span><b>Afternoon</b><br><small>Work, errands or career progress</small></span></label>
+   <label class="check"><span><b>Evening</b><br><small>Movement, dinner, hobby, reset</small></span></label>
+   <label class="check"><span><b>Night</b><br><small>Skincare, reflection, sleep routine</small></span></label>
+  </div></article>
+  <article class="card span-6"><h3>My top three priorities</h3><div class="field"><label>Priority 1</label><input id="p1" type="text" placeholder="e.g. Complete my assignment"></div><div class="field"><label>Priority 2</label><input id="p2" type="text" placeholder="e.g. Review spending"></div><div class="field"><label>Priority 3</label><input id="p3" type="text" placeholder="e.g. Pilates"></div></article>
+  <article class="card span-6"><h3>Daily reflection</h3><textarea id="reflection" placeholder="What went well? What felt hard? What do I need tomorrow?"></textarea><p class="small">Your notes save automatically on this device.</p></article>
+ </div>
+</section>
+<section class="view" id="money">
+ <div class="section-head"><div><h2>Money moves</h2><p class="sub">A realistic debt plan that still leaves room for essentials.</p></div><span class="tag">CURRENT BASELINE</span></div>
+ <div class="grid">
+  <article class="card span-6"><h3>Debt tracker</h3><div class="field"><label>Starting debt ($)</label><input id="debtStart" type="number" min="0" value="5345"></div><div class="field"><label>Principal paid so far ($)</label><input id="debtPaid" type="number" min="0" value="0"></div><div class="stat" id="debtRemaining">$5,345</div><div class="progress"><span id="debtProgress"></span></div><div class="small" id="debtPercent">0% of starting balance paid</div></article>
+  <article class="card span-6"><h3>Payday planner</h3><div class="field"><label>Take-home pay every two weeks ($)</label><input id="income" type="number" min="0" value="500"></div><div class="field"><label>Extra principal payment per payday ($)</label><input id="extraPay" type="number" min="0" value="50"></div><div class="quote"><span id="sixPay">$300</span><br><small>possible extra principal across six paycheques</small></div><p class="small">This is a planning target, not a required payment. First cover minimums, food, transport, phone and school costs.</p></article>
+  <article class="card span-12"><h3>Spending log</h3><div class="two"><div class="field"><label>What did you spend on?</label><input id="spendWhat" type="text" placeholder="Groceries, transit, takeout..."></div><div class="field"><label>Amount ($)</label><input id="spendAmount" type="number" min="0" placeholder="0.00"></div></div><button class="btn" id="addSpend">Add expense</button><div id="spendList" style="margin-top:14px"></div></article>
+ </div>
+</section>
+<section class="view" id="school">
+ <div class="section-head"><div><h2>Academic comeback</h2><p class="sub">Seneca · Office Administration — Health Services</p></div><span class="tag">PRIORITY ONE</span></div>
+ <div class="grid">
+  <article class="card span-7"><h3>Get school back on track</h3><p class="small">Start with the administrative reality. Confirm status and registration rather than assuming everything is cleared.</p><div id="schoolTasks" class="checklist"></div></article>
+  <article class="card span-5"><h3>Weekly study standard</h3><div id="studyHabits" class="checklist"></div><p class="small">Use short focused blocks and ask for support before you fall behind.</p></article>
+  <article class="card span-12"><h3>Career moves</h3><div id="careerTasks" class="checklist"></div></article>
+ </div>
+</section>
+<section class="view" id="wellness">
+ <div class="section-head"><div><h2>Body & habits</h2><p class="sub">Strong, nourished, rested and consistent.</p></div></div>
+ <div class="grid">
+  <article class="card span-6"><h3>Daily habits</h3><div id="habitChecks" class="checklist"></div></article>
+  <article class="card span-6"><h3>Water & steps</h3><div class="field"><label>Water (250 ml glasses)</label><input id="water" type="number" min="0" max="20" value="0"></div><div class="field"><label>Steps</label><input id="steps" type="number" min="0" value="0"></div><p class="small">Build gradually. Hydration, food and movement are care, not punishment.</p></article>
+  <article class="card span-12"><h3>Weekly movement plan</h3><div id="workoutChecks" class="checklist"></div><p class="small">Keep recovery days. Aim for gradual progress, not exhausting yourself.</p></article>
+ </div>
+</section>
+<section class="view" id="mind">
+ <div class="section-head"><div><h2>Mindset & self-worth</h2><p class="sub">Make your attention an investment in your own life.</p></div></div>
+ <div class="grid">
+  <article class="card span-6"><h3>My boundaries</h3><div id="boundaryChecks" class="checklist"></div></article>
+  <article class="card span-6"><h3>Morning & night routines</h3><div id="routineChecks" class="checklist"></div></article>
+  <article class="card span-12"><h3>Affirmation of the day</h3><div class="quote">I do not need to be chosen to be valuable. I choose myself through the actions I take today.</div><div class="field"><label>Write your own affirmation</label><textarea id="affirmation" placeholder="I am becoming..."></textarea></div></article>
+  <article class="card span-12"><h3>Journal</h3><textarea id="journal" placeholder="What am I feeling? What am I learning to release? What is one thing I can do today to make life feel more meaningful?"></textarea></article>
+ </div>
+</section>
+<section class="view" id="calendar">
+ <div class="section-head"><div><h2>Calendar</h2><p class="sub">A simple monthly view for your 90-day reset.</p></div><div class="row"><button class="btn ghost" id="prevMonth">←</button><b id="monthTitle"></b><button class="btn ghost" id="nextMonth">→</button></div></div>
+ <article class="card"><div class="calendar" id="calendarGrid"></div><p class="small" id="selectedDateText">Select a day to set your focus.</p><div class="field"><label>Focus for selected date</label><input id="calendarNote" type="text" placeholder="e.g. Submit assignment / payday / rest day"></div><button class="btn" id="saveCalendar">Save calendar note</button><div id="calendarSaved" class="small" style="margin-top:12px"></div></article>
+</section>
+</main>
+<div class="footer">HER ERA · 90-DAY PROJECT · Your progress is allowed to be imperfect and real.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const defaults={
+ daily:["Morning routine + make bed","Schoolwork / focused study block","Eat proper meals and drink water","Move my body or take a walk","Track spending / avoid impulse buys","Prayer, gratitude or quiet time","Night routine and phone away"],
+ school:["Confirm Fall 2026 academic status with Seneca","Resolve any financial or registration holds","Confirm OSAP and funding status","Confirm January course registration and course access","Build a weekly study timetable","Check deadlines and submit coursework"],
+ study:["Use focused study blocks","Check course announcements and deadlines","Ask for help early","Review notes at least twice this week"],
+ career:["Update resume","Identify suitable part-time roles","Submit targeted job applications","Follow up and track applications"],
+ habits:["Morning routine","Night routine","No dating apps","No checking ex's social media","Prayer / devotional / gratitude","Read or work on a hobby"],
+ workouts:["Glute strength session","Pilates / core","Glute strength session","Upper body / Pilates","Glute strength session","Gentle walk / enjoyable movement","Rest and recovery"],
+ boundaries:["I do not chase attention or reassurance","I do not check up on my ex","I do not use shopping to regulate my mood","I make room for friendships and hobbies","I can rest without calling myself lazy"],
+ routines:["Morning: wake, hygiene, prayer, breakfast","Morning: choose three priorities","Night: skincare, tidy, prepare tomorrow","Night: journal and put phone away"]
+};
+const storeKey="herEraDashboard2027_v1";
+let state={};
+try{state=JSON.parse(localStorage.getItem(storeKey)||"{}")}catch(e){state={}}
+function save(){localStorage.setItem(storeKey,JSON.stringify(state))}
+function renderChecks(id,key,items){const el=$(id);el.innerHTML="";items.forEach((label,i)=>{const row=document.createElement("label");row.className="check"+(state[key]?.[i]?" done":"");const input=document.createElement("input");input.type="checkbox";input.checked=!!state[key]?.[i];input.addEventListener("change",()=>{state[key]=state[key]||[];state[key][i]=input.checked;save();renderAll()});const span=document.createElement("span");span.textContent=label;row.append(input,span);el.append(row)})}
+function readNum(id,fallback){const n=Number($(id).value);return Number.isFinite(n)?Math.max(0,n):fallback}
+function updateMoney(){let start=readNum("debtStart",5345),paid=readNum("debtPaid",0),left=Math.max(0,start-paid),pct=start?Math.min(100,paid/start*100):0; $("debtRemaining").textContent=money(left);$("debtProgress").style.width=pct+"%";$("debtPercent").textContent=Math.round(pct)+"% of starting balance paid";$("homeDebt").textContent=money(left);$("sixPay").textContent=money(readNum("extraPay",50)*6);state.money={start,paid,income:readNum("income",500),extra:readNum("extraPay",50)};save()}
+function money(n){return "$"+Math.round(n).toLocaleString("en-CA")}
+function renderSpends(){const el=$("spendList");el.innerHTML="";(state.spends||[]).forEach((s,i)=>{const r=document.createElement("div");r.className="row";r.style.padding="8px 0";r.style.borderBottom="1px solid #f3e4eb";const t=document.createElement("span");t.textContent=s.what+" · "+money(s.amount);const b=document.createElement("button");b.className="btn light";b.textContent="Remove";b.onclick=()=>{state.spends.splice(i,1);save();renderSpends()};r.append(t,b);el.append(r)})}
+function renderHome(){const done=(state.daily||[]).filter(Boolean).length;$("homeTasks").textContent=done+" / "+defaults.daily.length;$("homeProgress").style.width=(done/defaults.daily.length*100)+"%";$("homeHabits").textContent=(state.habits||[]).filter(Boolean).length+" / "+defaults.habits.length;renderChecks("homeChecklist","daily",defaults.daily)}
+function renderAll(){renderHome();renderChecks("dailyTasks","daily",defaults.daily);$("dailyCount").textContent=(state.daily||[]).filter(Boolean).length+" of "+defaults.daily.length+" complete";renderChecks("schoolTasks","school",defaults.school);renderChecks("studyHabits","study",defaults.study);renderChecks("careerTasks","career",defaults.career);renderChecks("habitChecks","habits",defaults.habits);renderChecks("workoutChecks","workouts",defaults.workouts);renderChecks("boundaryChecks","boundaries",defaults.boundaries);renderChecks("routineChecks","routines",defaults.routines);renderSpends();updateMoney()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(""+b.dataset.view).classList.add("active")}));
+["debtStart","debtPaid","income","extraPay"].forEach(id=>$(id).addEventListener("input",updateMoney));
+$("addSpend").onclick=()=>{let what=$("spendWhat").value.trim(),amount=readNum("spendAmount",0);if(!what||!amount)return;state.spends=state.spends||[];state.spends.push({what,amount});$("spendWhat").value="";$("spendAmount").value="";save();renderSpends()};
+$("resetDaily").onclick=()=>{if(confirm("Reset today's task checks?")){state.daily=[];save();renderAll()}};
+["p1","p2","p3","reflection","water","steps","affirmation","journal"].forEach(id=>{const el=$(id);el.addEventListener("input",()=>{state.fields=state.fields||{};state.fields[id]=el.value;save()})});
+$("planDate").value=new Date().toISOString().slice(0,10);$("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+let cal=new Date(2027,0,1),selected=new Date(2027,0,1);
+function renderCalendar(){let y=cal.getFullYear(),m=cal.getMonth();$("monthTitle").textContent=cal.toLocaleDateString(undefined,{month:"long",year:"numeric"});let grid=$("calendarGrid");grid.innerHTML="";["S","M","T","W","T","F","S"].forEach(d=>{let e=document.createElement("div");e.className="dayname";e.textContent=d;grid.append(e)});let first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();for(let i=0;i<first;i++){let e=document.createElement("div");grid.append(e)}for(let d=1;d<=count;d++){let date=new Date(y,m,d),key=date.toISOString().slice(0,10),e=document.createElement("button");e.className="day"+(key===selected.toISOString().slice(0,10)?" selected":"");e.textContent=d;if(state.calendar?.[key]){let sm=document.createElement("small");sm.textContent="✦ planned";e.append(sm)}e.onclick=()=>{selected=date;renderCalendar()};grid.append(e)}$("selectedDateText").textContent="Selected: "+selected.toLocaleDateString(undefined,{dateStyle:"full"});$("calendarNote").value=state.calendar?.[selected.toISOString().slice(0,10)]||""}
+$("prevMonth").onclick=()=>{cal.setMonth(cal.getMonth()-1);renderCalendar()};$("nextMonth").onclick=()=>{cal.setMonth(cal.getMonth()+1);renderCalendar()};$("saveCalendar").onclick=()=>{let key=selected.toISOString().slice(0,10);state.calendar=state.calendar||{};state.calendar[key]=$("calendarNote").value;save();renderCalendar();$("calendarSaved").textContent="Saved for "+key};
+Object.entries(state.fields||{}).forEach(([id,v])=>{if($(id))$(id).value=v});
+if(state.money){$("debtStart").value=state.money.start??5345;$("debtPaid").value=state.money.paid??0;$("income").value=state.money.income??500;$("extraPay").value=state.money.extra??50}
+if(state.water!==undefined)$("water").value=state.water;if(state.steps!==undefined)$("steps").value=state.steps;
+["water","steps"].forEach(id=>$(id).addEventListener("input",()=>{state[id]=$(id).value;save()}));
+renderAll();renderCalendar();
+</script>
+</body>
+</html>
